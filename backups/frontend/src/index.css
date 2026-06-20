@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* defining our brand colors here so we can reuse them as utility classes
+   like bg-brand-purple, text-brand-purple etc. these match the purple
+   used throughout the PropSpace design mockups */
+@theme {
+  --color-brand-purple: #6c4fd8;
+  --color-brand-purple-dark: #5a3fc0;
+  --color-brand-purple-light: #f1edfc;
+  --color-brand-bg: #f7f7fb;
+}
+
+/* a few small global tweaks */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-brand-bg);
+}
+
+/* hide number input arrows, used in price fields */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* simple custom scrollbar so things don't look too "default browser" */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d8d2f0;
+  border-radius: 10px;
+}

@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const { updateProfile, changePassword } = require('../controllers/userController');
+const { protect } = require('../middleware/authMiddleware');
+
+// all routes here require login
+router.put('/profile', protect, updateProfile);
+router.put('/change-password', protect, changePassword);
+
+module.exports = router;
