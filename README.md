@@ -8,65 +8,6 @@ list their own properties, manage their listings, message property owners,
 favorite properties, book viewings, and manage a wallet — all backed by a
 real MongoDB database (no mock or simulated data anywhere in the app).
 
-## Project Structure
-
-```
-propspace/
-├── backend/          Node.js + Express + MongoDB API
-│   ├── config/        Database connection
-│   ├── controllers/   Business logic for each resource
-│   ├── middleware/     Auth (JWT) + error handling
-│   ├── models/         Mongoose schemas
-│   ├── routes/         Express route definitions
-│   ├── utils/           Shared helpers (notifications)
-│   └── server.js        App entry point
-│
-└── frontend/         React (Vite) + Tailwind CSS
-    └── src/
-        ├── components/  Reusable UI pieces (PropertyCard, FormInput, etc.)
-        ├── context/     Global state (Auth, Favorites)
-        ├── hooks/        Custom hooks (useAuth, useFavorites, useToast)
-        ├── pages/        One file per screen
-        └── services/    Axios calls to the backend API
-```
-
-## Quick Start
-
-You need two things running at once: the backend API and the frontend dev
-server. Open two terminal windows/tabs.
-
-### 1. Set up MongoDB
-
-See **MONGODB_SETUP.md** for the full step-by-step guide (covers both
-MongoDB Atlas — the easiest, free, cloud option — and running MongoDB
-locally). You need a working `MONGO_URI` connection string before
-continuing.
-
-### 2. Backend
-
-```bash
-cd backend
-npm install
-cp .env.example .env
-# open .env and paste your MONGO_URI (see MONGODB_SETUP.md)
-npm run dev
-```
-
-The API will start on `http://localhost:5000`. Visit
-`http://localhost:5000` in a browser — you should see
-`{"message":"PropSpace API is running"}`.
-
-### 3. Frontend
-
-```bash
-cd frontend
-npm install
-cp .env.example .env
-# the default VITE_API_URL already points at http://localhost:5000/api
-npm run dev
-```
-
-The app will start on `http://localhost:5173`. Open it in your browser.
 
 ## Core Features
 
@@ -90,23 +31,7 @@ The app will start on `http://localhost:5173`. Open it in your browser.
 
 **Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs
 **Frontend:** React, Vite, Tailwind CSS v4, React Router, Axios, lucide-react
-
-## API Overview
-
-All endpoints are prefixed with `/api`. See backend/README.md for the full
-endpoint list with request/response details.
-
-| Resource | Routes |
-|---|---|
-| Auth | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` |
-| Users | `PUT /users/profile`, `PUT /users/change-password` |
-| Properties | `GET/POST /properties`, `GET/PUT/DELETE /properties/:id`, `GET /properties/my-listings` |
-| Favorites | `GET /favorites`, `POST/DELETE /favorites/:propertyId` |
-| Messages | `GET/POST /messages/conversations`, `GET/POST /messages/conversations/:id` |
-| Notifications | `GET /notifications`, `PUT /notifications/:id/read`, `PUT /notifications/read-all` |
-| Wallet | `GET /wallet`, `POST /wallet/top-up`, `POST /wallet/withdraw` |
-| Bookings | `GET/POST /bookings`, `GET/PUT /bookings/:id` |
-
+mmm
 ## Notes
 
 - Every page handles loading, error, and empty states explicitly.
